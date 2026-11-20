@@ -6,6 +6,7 @@ This repository contains API definitions for a Time-addressable Media Store (TAM
 
 Time-addressable media is defined by a timeline, with media elements placed upon it, building upon concepts familiar from IMF.
 Media stored in TAMS are identified with UUIDs according to [RFC9562](https://www.rfc-editor.org/rfc/rfc9562).
+Note that NMOS IS-04 currently only accepts UUID versions 1-5 (see [AMWA-TV/is-04#205](https://github.com/AMWA-TV/is-04/issues/205)), so stores which expose identifiers to NMOS systems SHOULD use those versions until NMOS supports the newer versions.
 Once written, the media, and their association with the timeline, are immutable.
 
 Thanks to this immutability, a UUID and a timerange always refers to a specific sequence of media.
