@@ -98,5 +98,6 @@ For more information on how we use ADRs, see [here](./adr/README.md).
 | [0055](./adr/0055-fine-grained-auth-storage-backends.md)           | Support for Fine-Grained Authorisation on Storage Backends                 |
 | [0056](./adr/0056-roles-in-collections.md)                         | Roles in Collections                                                       |
 | [0057](./adr/0057-deleting-flow-profiles.md)                       | Deleting Flow Profiles                                                     |
+| [0058](./adr/0058-support-uuid-versions-6-through-8.md)            | Support UUID versions 6 through 8                                          |
 
 \* Note: ADR 0004a was the unintended result of a number clash in the early development of TAMS which wasn't caught before publication
