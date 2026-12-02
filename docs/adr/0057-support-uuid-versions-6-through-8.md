@@ -45,4 +45,5 @@ Proposed in [PR #249](https://github.com/bbc/tams/pull/249).
 ### Option 3: Allow UUID versions 1-8 with an explicit UUIDv8 uniqueness requirement
 
 * Good, because all these RFC9562 versions are supported.
+* Neutral, because use of UUIDv8 requires implementers to ensure they satisfy the uniqueness constraint, or accept the interoperability risk of failing to do so.
 * Bad, because interoperability with NMOS or other systems strictly verifying UUID versions might be affected.
