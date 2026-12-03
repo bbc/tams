@@ -29,9 +29,13 @@ When given a single Source ID:
    Apply any other relevant filtering (e.g. by codec, frame size, etc.)
 4. Filter the returned list of Flows to remove any that do not meet requirements, such as codecs, containers or bitrates that are not readable by this system.
 5. If constructing an adaptive bitrate (ABR) ladder for a suitable player, use this list to set quality steps in the player and stop here.
-6. If `generation` is present, sort the list by `generation` in ascending order.
-7. Where Flows have the same `generation`, sort the list by `avg_bit_rate` in descending order (if `avg_bit_rate` is present).
-8. Choose the entry at the top of the list as the "best available" quality.
+
+At this point a reader need to decide which of a selection of equivalent Flows to present to the user.
+In the absence of existing player logic to handle this case:
+
+1. If `avg_bit_rate` is present, sort the list by `avg_bit_rate` in descending order.
+2. Where Flows have the same `avg_bit_rate` (or it is not present) sort the list by `generation` in descending order, if `generation` is present.
+3. Choose the entry at the top of the list as the "best available" quality.
 
 To read a given Flow ID, accounting for the possibility that `container_mapping` is used:
 
