@@ -1,5 +1,5 @@
 ---
-status: "proposed"
+status: "accepted"
 ---
 # Support UUID Versions 6 Through 8
 
@@ -17,7 +17,8 @@ However, RFC9562 states that "UUIDv8's uniqueness will be implementation specifi
 
 ## Decision Outcome
 
-Preferred option: Option 3, because custom identifier generation is useful and need not be prohibited when implementations remain responsible for meeting TAMS uniqueness requirements. Add explicit note regarding UUIDv8 to the relevant ID schemas.
+Preferred option: Option 3, because custom identifier generation is useful and need not be prohibited when implementations remain responsible for meeting TAMS uniqueness requirements.
+Add explicit note regarding UUIDv8 to the relevant ID schemas.
 
 ### Consequences
 
