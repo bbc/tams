@@ -25,6 +25,8 @@ on:
 jobs:
   CI:
     name: CI
+    permissions:
+      contents: read
     runs-on: ubuntu-22.04
     steps:
       - name: Check out repository code
@@ -38,6 +40,9 @@ jobs:
 
   configure_build:
     name: Configure Build
+    permissions:
+      contents: read
+      actions: read
     runs-on: ubuntu-22.04
     if: ${{ ! (( github.event_name == 'pull_request' ) && github.event.pull_request.head.repo.fork ) }}
     outputs:
@@ -90,6 +95,8 @@ jobs:
 
   build:
     name: Build
+    permissions:
+      contents: read
     runs-on: ubuntu-22.04
     needs:
       - CI
