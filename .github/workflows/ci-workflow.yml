@@ -31,6 +31,8 @@ jobs:
     steps:
       - name: Check out repository code
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Lint Markdown docs
         run: make lint-markdown
@@ -53,6 +55,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0 # check out the entire repo history for SHA verification in lastSuccessful step
+          persist-credentials: false
 
       - name: Identify latest successful run
         id: lastSuccessful
@@ -109,6 +112,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: ${{ matrix.branch }}
+          persist-credentials: false
 
       - name: Render API docs
         run: make render
@@ -141,6 +145,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          persist-credentials: false
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
