@@ -26,6 +26,12 @@ info:
     **Note**: the examples provided in this specification are for a system which uses a Storage Backend that provides HTTP URLs for uploading and downloading Objects in buckets.
     This could for example be implemented using an AWS S3 compatible store using presigned URLs or by a simple file system storage with an HTTP frontend.
     Clients should parse the [/service](#/operations/GET_service) endpoint and handle the Storage Backend type in use appropriately.
+
+    ## Error responses
+
+    Service Implementations MUST follow the error body schema described in this specification (`schemas/error.json`) where possible.
+    Where errors are raised by parts of the Service Instance infrastructure other than the TAMS Service Implementation itself (for example an API gateway, load balancer or proxy), they MAY have body structures that do not comply with the schema in this specification.
+    Clients MUST handle such cases.
   version: "8.2"
   contact:
     name: 'BBC R&D - Cloud-Fit Production Team'
@@ -150,11 +156,7 @@ paths:
         "401":
           $ref: '#/components/responses/error_401'
         "403":
-          description: Forbidden. You do not have permission to modify this resource.
-          content:
-            application/json:
-              schema:
-                $ref: "schemas/error.json"
+          $ref: '#/components/responses/error_403'
         default:
           $ref: '#/components/responses/error_default'
   /service/storage-backends:
@@ -875,11 +877,7 @@ paths:
         "401":
           $ref: '#/components/responses/error_401'
         "403":
-          description: Forbidden. You do not have permission to modify this resource.
-          content:
-            application/json:
-              schema:
-                $ref: "schemas/error.json"
+          $ref: '#/components/responses/error_403'
         "404":
           description: The requested Webhook ID in the path is invalid, or Webhooks are not supported by this service implementation
           content:
@@ -1352,11 +1350,7 @@ paths:
         "401":
           $ref: '#/components/responses/error_401'
         "403":
-          description: Forbidden. You do not have permission to modify this resource.
-          content:
-            application/json:
-              schema:
-                $ref: "schemas/error.json"
+          $ref: '#/components/responses/error_403'
         "404":
           description: The requested Source does not exist, or the tag name in the path is invalid.
           content:
@@ -1379,11 +1373,7 @@ paths:
         "401":
           $ref: '#/components/responses/error_401'
         "403":
-          description: Forbidden. You do not have permission to modify this resource.
-          content:
-            application/json:
-              schema:
-                $ref: "schemas/error.json"
+          $ref: '#/components/responses/error_403'
         "404":
           description: The requested Source ID or tag in the path is invalid.
           content:
@@ -1474,11 +1464,7 @@ paths:
         "401":
           $ref: '#/components/responses/error_401'
         "403":
-          description: Forbidden. You do not have permission to modify this resource.
-          content:
-            application/json:
-              schema:
-                $ref: "schemas/error.json"
+          $ref: '#/components/responses/error_403'
         "404":
           description: The requested Source does not exist.
           content:
@@ -1501,11 +1487,7 @@ paths:
         "401":
           $ref: '#/components/responses/error_401'
         "403":
-          description: Forbidden. You do not have permission to modify this resource.
-          content:
-            application/json:
-              schema:
-                $ref: "schemas/error.json"
+          $ref: '#/components/responses/error_403'
         "404":
           description: The Source ID in the path is invalid.
           content:
@@ -1596,11 +1578,7 @@ paths:
         "401":
           $ref: '#/components/responses/error_401'
         "403":
-          description: Forbidden. You do not have permission to modify this resource.
-          content:
-            application/json:
-              schema:
-                $ref: "schemas/error.json"
+          $ref: '#/components/responses/error_403'
         "404":
           description: The requested Source does not exist.
           content:
@@ -1623,11 +1601,7 @@ paths:
         "401":
           $ref: '#/components/responses/error_401'
         "403":
-          description: Forbidden. You do not have permission to modify this resource.
-          content:
-            application/json:
-              schema:
-                $ref: "schemas/error.json"
+          $ref: '#/components/responses/error_403'
         "404":
           description: The requested Source ID in the path is invalid.
           content:
@@ -4634,7 +4608,7 @@ components:
     error_403_head:
       description: Forbidden. You do not have permission to access this resource.
     error_default:
-      description: Error. Any other error response, including server errors (5xx). Implementations SHOULD provide a body conforming to the error schema.
+      description: Error. Any other error response, including server errors (5xx). See the Error responses section of the API description for when the body may not conform to the error schema.
       content:
         application/json:
           schema:
