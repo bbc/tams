@@ -49,7 +49,7 @@ At the same time the viewing habits of audiences and the platforms that deliver 
 The use of integrated components as building blocks to create an ecosystem is one approach to meet these needs, enabling a mixed approach of buy vs build, and balancing business risk against speed and delivery of new audience experiences.
 TAMS supports this transformation by sharing media between tools and systems, using a standard approach that works across infrastructure, hosting environments and business models.
 
-TAMS is an open source initiative, and the need for open standards is well understood by the broadcast sector: many industry organisations have a long history of developing and managing standardisations efforts.
+TAMS is an open source initiative, and the need for open specifications and standards is well understood by the broadcast sector: many industry organisations have a long history of developing and managing standardisations efforts.
 The challenge is the speed of change: TAMS has deliberately taken a "rough consensus and running code" approach ([borrowed from the IETF](https://www.ietf.org/runningcode/)), working as an iterative open source project that evolves fairly quickly but has strong versioning semantics to assure interoperability.
 TAMS is not the only project on this journey, for example the [Media eXchange Layer (MXL)](https://github.com/dmf-mxl/mxl) takes the same open-source approach for low-latency live production under the [Dynamic Media Facility](https://www.amwa.tv/jtdmf) initiative.
 The TAMS project, and its TSC, will endeavour to align to and collaborate with other projects to further accelerate the transformation to software and dynamic infrastructure.
