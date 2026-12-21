@@ -17,7 +17,7 @@
             "type": "string"
         },
         "traceback": {
-            "description": "Stack trace leading to error (as a list of strings)",
+            "description": "Stack trace leading to error (as a list of strings). This is intended for debugging: implementations SHOULD NOT include it in responses from production deployments, as it can expose internal details of the service.",
             "type": "array",
             "items": {
                 "type": "string"

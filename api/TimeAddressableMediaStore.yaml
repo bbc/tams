@@ -58,6 +58,12 @@ paths:
       responses:
         "200":
           $ref: '#/components/responses/trait_resource_listing_head_200'
+        "401":
+          $ref: '#/components/responses/error_401_head'
+        "403":
+          $ref: '#/components/responses/error_403_head'
+        default:
+          $ref: '#/components/responses/error_default_head'
     get:
       summary: List Root Endpoints
       description: List of paths available from this API.
@@ -75,6 +81,12 @@ paths:
                   - flows
                   - sources
                   - flow-delete-requests
+        "401":
+          $ref: '#/components/responses/error_401'
+        "403":
+          $ref: '#/components/responses/error_403'
+        default:
+          $ref: '#/components/responses/error_default'
   /service:
     head:
       summary: Service Information
@@ -85,6 +97,12 @@ paths:
       responses:
         "200":
           $ref: '#/components/responses/trait_resource_listing_head_200'
+        "401":
+          $ref: '#/components/responses/error_401_head'
+        "403":
+          $ref: '#/components/responses/error_403_head'
+        default:
+          $ref: '#/components/responses/error_default_head'
     get:
       summary: Service Information
       description: Provide information about the service.
@@ -100,6 +118,12 @@ paths:
                 $ref: schemas/service.json
               example:
                 $ref: examples/service-get-200.json
+        "401":
+          $ref: '#/components/responses/error_401'
+        "403":
+          $ref: '#/components/responses/error_403'
+        default:
+          $ref: '#/components/responses/error_default'
     post:
       summary: Update Service Information
       description: Update the service info.
@@ -119,8 +143,20 @@ paths:
           description: Success. The service info has been updated.
         "400":
           description: Bad request. Invalid service JSON.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
+        "401":
+          $ref: '#/components/responses/error_401'
         "403":
           description: Forbidden. You do not have permission to modify this resource.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
+        default:
+          $ref: '#/components/responses/error_default'
   /service/storage-backends:
     head:
       summary: Storage Backend Information
@@ -181,6 +217,14 @@ paths:
               schema:
                 type: string
           $ref: '#/components/responses/trait_resource_listing_head_200'
+        "400":
+          $ref: '#/components/responses/error_400_head'
+        "401":
+          $ref: '#/components/responses/error_401_head'
+        "403":
+          $ref: '#/components/responses/error_403_head'
+        default:
+          $ref: '#/components/responses/error_default_head'
     get:
       summary: Storage Backend Information
       description: |
@@ -252,6 +296,14 @@ paths:
                 $ref: schemas/storage-backends-list.json
               example:
                 $ref: examples/storage-backends-get-200.json
+        "400":
+          $ref: '#/components/responses/error_400'
+        "401":
+          $ref: '#/components/responses/error_401'
+        "403":
+          $ref: '#/components/responses/error_403'
+        default:
+          $ref: '#/components/responses/error_default'
   /service/profiles:
     head:
       summary: Profile Backend Information
@@ -307,6 +359,12 @@ paths:
                 type: string
         "400":
           description: Bad request. Invalid query options.
+        "401":
+          $ref: '#/components/responses/error_401_head'
+        "403":
+          $ref: '#/components/responses/error_403_head'
+        default:
+          $ref: '#/components/responses/error_default_head'
     get:
       summary: Profile Backend Information
       description: List of Profiles supported by the store instance for use when creating flows.
@@ -357,6 +415,16 @@ paths:
                   $ref: "schemas/profile.json"
         "400":
           description: Bad request. Invalid query options.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
+        "401":
+          $ref: '#/components/responses/error_401'
+        "403":
+          $ref: '#/components/responses/error_403'
+        default:
+          $ref: '#/components/responses/error_default'
   /service/profiles/{profileId}:
     parameters:
       - name: profileId
@@ -374,8 +442,16 @@ paths:
       responses:
         "200":
           $ref: '#/components/responses/trait_resource_info_head_200'
+        "400":
+          $ref: '#/components/responses/error_400_head'
+        "401":
+          $ref: '#/components/responses/error_401_head'
+        "403":
+          $ref: '#/components/responses/error_403_head'
         "404":
           $ref: '#/components/responses/trait_resource_info_head_404'
+        default:
+          $ref: '#/components/responses/error_default_head'
     get:
       summary: Profile Details
       description: Returns Profile metadata.
@@ -399,8 +475,20 @@ paths:
                 jpegimage:
                   summary: Image Profile
                   externalValue: examples/profile-get-200-image.json
+        "400":
+          $ref: '#/components/responses/error_400'
+        "401":
+          $ref: '#/components/responses/error_401'
+        "403":
+          $ref: '#/components/responses/error_403'
         "404":
           description: The requested profile does not exist.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
+        default:
+          $ref: '#/components/responses/error_default'
     post:
       summary: Create Profile
       description: "Create a new Profile to be used when creating flows with the matching metadata.  \n\nServices MUST reject requests that would update an existing Profile as this would mean it no longer matches flows that have already been created using it.\nIf a change to a Profile is required then a new Profile should be created with the updated information and new flows reference this new Profile.  \n\nAttempting to update an existing profiles should return a 400 error.\n\nTags can be created at the Profile level to hold information about the Profile itself.  \nThese do not form part of the flow that is created.  \nThese are tag/value format and could be used for tasks such as version tracking or holding encoding parameters.\n"
@@ -426,8 +514,22 @@ paths:
                 $ref: schemas/profile.json
         "400":
           description: Bad request. Invalid Profile JSON or Profile already exists.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
+        "401":
+          $ref: '#/components/responses/error_401'
+        "403":
+          $ref: '#/components/responses/error_403'
         "404":
           description: The requested Profile ID in the path is invalid.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
+        default:
+          $ref: '#/components/responses/error_default'
     delete:
       summary: Delete Profile
       description: |
@@ -447,12 +549,30 @@ paths:
       responses:
         "204":
           description: No content. The Profile has been deleted.
-        "409":
-          description: Conflict. The Profile is in use by one or more Flows and cannot be deleted.
+        "400":
+          $ref: '#/components/responses/error_400'
+        "401":
+          $ref: '#/components/responses/error_401'
         "403":
           description: Forbidden. You do not have permission to delete this Profile.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
         "404":
           description: The requested Profile ID in the path is invalid.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
+        "409":
+          description: Conflict. The Profile is in use by one or more Flows and cannot be deleted.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
+        default:
+          $ref: '#/components/responses/error_default'
   /service/webhooks:
     head:
       summary: List Webhook URLs
@@ -517,8 +637,16 @@ paths:
             application/json:
               schema:
                 type: string
+        "400":
+          $ref: '#/components/responses/error_400_head'
+        "401":
+          $ref: '#/components/responses/error_401_head'
+        "403":
+          $ref: '#/components/responses/error_403_head'
         "404":
           description: "Webhooks are not supported by this service implementation"
+        default:
+          $ref: '#/components/responses/error_default_head'
     get:
       summary: List Webhook URLs
       description: |
@@ -591,8 +719,20 @@ paths:
                 type: array
                 items:
                   $ref: "schemas/webhook-get.json"
+        "400":
+          $ref: '#/components/responses/error_400'
+        "401":
+          $ref: '#/components/responses/error_401'
+        "403":
+          $ref: '#/components/responses/error_403'
         "404":
           description: "Webhooks are not supported by this API implementation"
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
+        default:
+          $ref: '#/components/responses/error_default'
     post:
       summary: Register webhook details
       description: |
@@ -629,8 +769,22 @@ paths:
                 $ref: schemas/webhook-get.json
         "400":
           description: Bad request. Invalid parameters or unsupported event filtering or transformation.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
+        "401":
+          $ref: '#/components/responses/error_401'
+        "403":
+          $ref: '#/components/responses/error_403'
         "404":
           description: Webhooks are not supported by this service implementation
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
+        default:
+          $ref: '#/components/responses/error_default'
   /service/webhooks/{webhookId}:
     parameters:
       - name: webhookId
@@ -648,8 +802,16 @@ paths:
       responses:
         "200":
           $ref: '#/components/responses/trait_resource_listing_head_200'
+        "400":
+          $ref: '#/components/responses/error_400_head'
+        "401":
+          $ref: '#/components/responses/error_401_head'
+        "403":
+          $ref: '#/components/responses/error_403_head'
         "404":
           description: The requested Webhook ID in the path is invalid, or Webhooks are not supported by this service implementation
+        default:
+          $ref: '#/components/responses/error_default_head'
     get:
       summary: Webhook details
       description: |
@@ -667,8 +829,20 @@ paths:
                 $ref: "examples/webhook-get-200.json"
               schema:
                 $ref: "schemas/webhook-get.json"
+        "400":
+          $ref: '#/components/responses/error_400'
+        "401":
+          $ref: '#/components/responses/error_401'
+        "403":
+          $ref: '#/components/responses/error_403'
         "404":
           description: The requested Webhook ID in the path is invalid, or Webhooks are not supported by this service implementation
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
+        default:
+          $ref: '#/components/responses/error_default'
     put:
       summary: Update webhook details
       description: "Update the configuration of an existing webhook.\n\nWebhook messages will conform to the format in the `webhooks` section of the API docs, depending on the event type (as defined in the same section).\nAvailability of this endpoint is indicated by the name \"webhooks\" appearing in the `event_stream_mechanisms` list on the [`/service`](#/operations/GET_service) endpoint.\n\nHTTP events sent by the service to a client webhook's endpoint SHOULD include a `api_key_name` header with the 'api_key_value' value.\nClients SHOULD verify this against the value they provided when registering the webhook.\n\nService implementations MAY partially support event filtering and transformations.\nService implementations SHALL return a 400 response code if the filtering or transformation specified in the request is not supported.\n\nService implementations SHOULD consider the security implications of providing webhooks, and include appropriate mitigations against Server Side Request Forgery (SSRF) attacks and similar.\nService implementations SHOULD take appropriate steps to authorize the modification of existing webhooks. \nThis may take the form of RBAC, or ABAC.\n"
@@ -694,10 +868,26 @@ paths:
                 $ref: schemas/webhook-get.json
         "400":
           description: Bad request. Invalid parameters or unsupported event filtering or transformation.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
+        "401":
+          $ref: '#/components/responses/error_401'
         "403":
           description: Forbidden. You do not have permission to modify this resource.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
         "404":
           description: The requested Webhook ID in the path is invalid, or Webhooks are not supported by this service implementation
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
+        default:
+          $ref: '#/components/responses/error_default'
     delete:
       summary: Delete Webhook
       description: "Deletes the webhook. \nAvailability of this endpoint is indicated by the name \"webhooks\" appearing in the `event_stream_mechanisms` list on the service endpoint.\n\nService implementations SHOULD consider the security implementations of providing webhooks, and include appropriate mitigations against Server Side Request Forgery (SSRF) attacks and similar. \nService implementations SHOULD take appropriate steps to authorize the deleting of webhooks. \nThis may take the form of RBAC, or ABAC.\n"
@@ -707,10 +897,24 @@ paths:
       responses:
         "204":
           description: No content. The webhook has been deleted.
+        "400":
+          $ref: '#/components/responses/error_400'
+        "401":
+          $ref: '#/components/responses/error_401'
         "403":
           description: Forbidden. You do not have permission to modify this webhook.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
         "404":
           description: The requested Webhook ID in the path is invalid, or Webhooks are not supported by this service implementation
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
+        default:
+          $ref: '#/components/responses/error_default'
   /sources:
     head:
       summary: List Sources
@@ -811,6 +1015,12 @@ paths:
                 type: string
         "400":
           $ref: '#/components/responses/trait_resource_info_head_400'
+        "401":
+          $ref: '#/components/responses/error_401_head'
+        "403":
+          $ref: '#/components/responses/error_403_head'
+        default:
+          $ref: '#/components/responses/error_default_head'
     get:
       summary: List Sources
       description: List the Sources registered in the TAMS service instance and their details.
@@ -914,6 +1124,16 @@ paths:
                   $ref: "schemas/source.json"
         "400":
           description: Bad request. Invalid query options.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
+        "401":
+          $ref: '#/components/responses/error_401'
+        "403":
+          $ref: '#/components/responses/error_403'
+        default:
+          $ref: '#/components/responses/error_default'
   /sources/{sourceId}:
     parameters:
       - name: sourceId
@@ -931,8 +1151,16 @@ paths:
       responses:
         "200":
           $ref: '#/components/responses/trait_resource_info_head_200'
+        "400":
+          $ref: '#/components/responses/error_400_head'
+        "401":
+          $ref: '#/components/responses/error_401_head'
+        "403":
+          $ref: '#/components/responses/error_403_head'
         "404":
           $ref: '#/components/responses/trait_resource_info_head_404'
+        default:
+          $ref: '#/components/responses/error_default_head'
     get:
       summary: Source Details
       description: Returns Source metadata.
@@ -958,8 +1186,20 @@ paths:
                   summary: Source with tags
                   description: Source example with tags set matching associated Flow
                   externalValue: examples/source-get-200-tags.json
+        "400":
+          $ref: '#/components/responses/error_400'
+        "401":
+          $ref: '#/components/responses/error_401'
+        "403":
+          $ref: '#/components/responses/error_403'
         "404":
           description: The requested Source does not exist.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
+        default:
+          $ref: '#/components/responses/error_default'
   /sources/{sourceId}/tags:
     parameters:
       - name: sourceId
@@ -977,8 +1217,16 @@ paths:
       responses:
         "200":
           $ref: '#/components/responses/trait_resource_listing_head_200'
+        "400":
+          $ref: '#/components/responses/error_400_head'
+        "401":
+          $ref: '#/components/responses/error_401_head'
+        "403":
+          $ref: '#/components/responses/error_403_head'
         "404":
           description: The requested Source does not exist.
+        default:
+          $ref: '#/components/responses/error_default_head'
     get:
       summary: List Source Tags
       description: Returns the Source tags.
@@ -994,8 +1242,20 @@ paths:
                 ingested_by: ingest_service_api
               schema:
                 $ref: "schemas/tags.json"
+        "400":
+          $ref: '#/components/responses/error_400'
+        "401":
+          $ref: '#/components/responses/error_401'
+        "403":
+          $ref: '#/components/responses/error_403'
         "404":
           description: The requested Source does not exist.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
+        default:
+          $ref: '#/components/responses/error_default'
   /sources/{sourceId}/tags/{name}:
     parameters:
       - name: name
@@ -1019,8 +1279,16 @@ paths:
       responses:
         "200":
           $ref: '#/components/responses/trait_resource_info_head_200'
+        "400":
+          $ref: '#/components/responses/error_400_head'
+        "401":
+          $ref: '#/components/responses/error_401_head'
+        "403":
+          $ref: '#/components/responses/error_403_head'
         "404":
           description: The requested Source or tag does not exist.
+        default:
+          $ref: '#/components/responses/error_default_head'
     get:
       summary: Source Tag Value
       description: Return the tag value associated with the tag name.
@@ -1040,8 +1308,20 @@ paths:
                   - type: array
                     items:
                       type: string
+        "400":
+          $ref: '#/components/responses/error_400'
+        "401":
+          $ref: '#/components/responses/error_401'
+        "403":
+          $ref: '#/components/responses/error_403'
         "404":
           description: The requested Source or tag does not exist.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
+        default:
+          $ref: '#/components/responses/error_default'
     put:
       summary: Create or Update Source Tag
       description: Create or update the Source tag
@@ -1065,10 +1345,26 @@ paths:
           description: No content. The tag has been created or updated.
         "400":
           description: Bad request. Invalid Source tag value.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
+        "401":
+          $ref: '#/components/responses/error_401'
         "403":
           description: Forbidden. You do not have permission to modify this resource.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
         "404":
           description: The requested Source does not exist, or the tag name in the path is invalid.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
+        default:
+          $ref: '#/components/responses/error_default'
     delete:
       summary: Delete Source Tag
       description: Delete a specific tag on a Source
@@ -1078,10 +1374,24 @@ paths:
       responses:
         "204":
           description: No content. The Source tag has been deleted.
+        "400":
+          $ref: '#/components/responses/error_400'
+        "401":
+          $ref: '#/components/responses/error_401'
         "403":
           description: Forbidden. You do not have permission to modify this resource.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
         "404":
           description: The requested Source ID or tag in the path is invalid.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
+        default:
+          $ref: '#/components/responses/error_default'
   /sources/{sourceId}/description:
     parameters:
       - name: sourceId
@@ -1099,8 +1409,16 @@ paths:
       responses:
         "200":
           $ref: '#/components/responses/trait_resource_info_head_200'
+        "400":
+          $ref: '#/components/responses/error_400_head'
+        "401":
+          $ref: '#/components/responses/error_401_head'
+        "403":
+          $ref: '#/components/responses/error_403_head'
         "404":
           $ref: '#/components/responses/trait_resource_info_head_404'
+        default:
+          $ref: '#/components/responses/error_default_head'
     get:
       summary: Source Description
       description: Returns the Source description property. This should be a human-readable description that may be showed in detailed views of Sources. The description should be longer and more detailed than `label`.
@@ -1116,8 +1434,20 @@ paths:
                 "Big Buck Bunny"
               schema:
                 type: string
+        "400":
+          $ref: '#/components/responses/error_400'
+        "401":
+          $ref: '#/components/responses/error_401'
+        "403":
+          $ref: '#/components/responses/error_403'
         "404":
           description: The requested Source does not exist.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
+        default:
+          $ref: '#/components/responses/error_default'
     put:
       summary: Create or Update Source Description
       description: Create or update the description property. This should be a human-readable description that may be showed in detailed views of Sources. The description should be longer and more detailed than `label`.
@@ -1137,10 +1467,26 @@ paths:
           description: No content. The description has been created or updated.
         "400":
           description: Bad request. Invalid Source description.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
+        "401":
+          $ref: '#/components/responses/error_401'
         "403":
           description: Forbidden. You do not have permission to modify this resource.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
         "404":
           description: The requested Source does not exist.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
+        default:
+          $ref: '#/components/responses/error_default'
     delete:
       summary: Delete Source Description
       description: Delete the description property.
@@ -1150,10 +1496,24 @@ paths:
       responses:
         "204":
           description: No content. The Source description property has been deleted.
+        "400":
+          $ref: '#/components/responses/error_400'
+        "401":
+          $ref: '#/components/responses/error_401'
         "403":
           description: Forbidden. You do not have permission to modify this resource.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
         "404":
           description: The Source ID in the path is invalid.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
+        default:
+          $ref: '#/components/responses/error_default'
   /sources/{sourceId}/label:
     parameters:
       - name: sourceId
@@ -1171,8 +1531,16 @@ paths:
       responses:
         "200":
           $ref: '#/components/responses/trait_resource_info_head_200'
+        "400":
+          $ref: '#/components/responses/error_400_head'
+        "401":
+          $ref: '#/components/responses/error_401_head'
+        "403":
+          $ref: '#/components/responses/error_403_head'
         "404":
           description: The requested Source does not exist.
+        default:
+          $ref: '#/components/responses/error_default_head'
     get:
       summary: Source Label
       description: Returns the Source label property. This should be a very short, human-readable label that may be displayed in listings of Sources.
@@ -1188,8 +1556,20 @@ paths:
                 "Big Buck Bunny"
               schema:
                 type: string
+        "400":
+          $ref: '#/components/responses/error_400'
+        "401":
+          $ref: '#/components/responses/error_401'
+        "403":
+          $ref: '#/components/responses/error_403'
         "404":
           description: The requested Source does not exist.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
+        default:
+          $ref: '#/components/responses/error_default'
     put:
       summary: Create or Update Source Label
       description: Create or update the label property. This should be a very short, human-readable label that may be displayed in listings of Sources.
@@ -1209,10 +1589,26 @@ paths:
           description: No content. The label has been created or updated.
         "400":
           description: Bad request. Invalid Source label.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
+        "401":
+          $ref: '#/components/responses/error_401'
         "403":
           description: Forbidden. You do not have permission to modify this resource.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
         "404":
           description: The requested Source does not exist.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
+        default:
+          $ref: '#/components/responses/error_default'
     delete:
       summary: Delete Source Label
       description: Delete the label property.
@@ -1222,10 +1618,24 @@ paths:
       responses:
         "204":
           description: No content. The Source label property has been deleted.
+        "400":
+          $ref: '#/components/responses/error_400'
+        "401":
+          $ref: '#/components/responses/error_401'
         "403":
           description: Forbidden. You do not have permission to modify this resource.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
         "404":
           description: The requested Source ID in the path is invalid.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
+        default:
+          $ref: '#/components/responses/error_default'
   /flows:
     head:
       summary: List Flows
@@ -1367,6 +1777,12 @@ paths:
                 type: string
         "400":
           description: Bad request. Invalid query options.
+        "401":
+          $ref: '#/components/responses/error_401_head'
+        "403":
+          $ref: '#/components/responses/error_403_head'
+        default:
+          $ref: '#/components/responses/error_default_head'
     get:
       summary: List Flows
       description: List the Flows registered in the TAMS service instance.
@@ -1511,6 +1927,16 @@ paths:
                   $ref: "schemas/flow-get.json"
         "400":
           description: Bad request. Invalid query options.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
+        "401":
+          $ref: '#/components/responses/error_401'
+        "403":
+          $ref: '#/components/responses/error_403'
+        default:
+          $ref: '#/components/responses/error_default'
   /flows/{flowId}:
     parameters:
       - name: flowId
@@ -1543,8 +1969,14 @@ paths:
           $ref: '#/components/responses/trait_resource_info_head_200'
         "400":
           description: Bad request. Invalid query options.
+        "401":
+          $ref: '#/components/responses/error_401_head'
+        "403":
+          $ref: '#/components/responses/error_403_head'
         "404":
           $ref: '#/components/responses/trait_resource_info_head_404'
+        default:
+          $ref: '#/components/responses/error_default_head'
     get:
       summary: Flow Details
       description: Returns Flow metadata.
@@ -1624,10 +2056,24 @@ paths:
                   description: |
                     The audio Flow does not have a container property as the media is accessed via the multi-essence Flow
                   externalValue: examples/flow-get-200-audio-aac-multi.json
+        "401":
+          $ref: '#/components/responses/error_401'
+        "403":
+          $ref: '#/components/responses/error_403'
         "404":
           description: The requested Flow does not exist.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
         "400":
           description: Bad request. Invalid query options.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
+        default:
+          $ref: '#/components/responses/error_default'
     put:
       summary: Create or Replace Flow
       description: "Create or replace the Flow metadata.\n\nClients should aim to populate as many of the Flow metadata fields as possible and practical. The fewer parameters that are set, the higher the likelihood that reading clients will have to retrieve the media to determine technical metadata to e.g. configure decoders.\n\nSome parameters may be ignored/overridden by service implementations. This is to enable the Flow json-blob to be re-used with no/minimal editing in various use cases. Such parameters are called out in their description.\n\nService implementations SHOULD verify that Flow metadata is compatible with the associated Source.\nService implementations MAY accept modification/addition of parameters, and reflect such changes in the Source, where it will not bring any Flows of the Source into conflict.\nWhere metadata would result in any Flow of the Source coming into conflict, the request SHOULD be rejected with a 400 response.\nExamples of conflicting metadata include `format` not matching, or `role` or ordering in `source_collection` and `flow_collection` not matching.\nIt may also be possible for service implementations to detect some instances where multiple Flows should not be considered of the same Source, such as audio Flows with different numbers of tracks.\nFurther guidance on when Flows/Sources may be considered the same/different may be found in the [Practical Guidance for Media](https://specs.amwa.tv/ms-04/releases/v1.0.0/docs/3.0._Practical_Guidance_for_Media.html) section of AMWA MS-04.\n\nFlows can be created either by directly supplying all the required technical metadata or by referencing an existing Profile in the store.  \nWhen using a Profile, the Service Implementation will populate the Flow's technical parameters (format, codec, essence_parameters etc.) from that profile, along with the metadata provided.  \nIt is up to the Service Implementation whether this is normalised on the Flow creation or on read.\n\nWhen creating a flow using a Profile it is not possible to override any specific fields as this would invalidate the link to the Profile.  \nSupplying a Profile ID and any technical metadata should result in a 400 validation error.\n\nWhen updating a Flow created using a profile then  consideration needs to be given to the fields which were inherited. \nFor the standard fields (eg label, description, tags) which form part of the common Flow metadata and provided directly regardless of the Profile then these can be updated through the standard process.\n\nIn the scenario where the technical characteristics do need to be changed on a Flow created from a Profile then it is necessary to remove the link to the Profile as part of the update since it will no longer match the Profile entirely.\nThis is achieved by means of setting the `profile_id` field to an empty string as part of the update.\nThis will then break the link to the Profile and allow the store to update the technical parameters.\nIt should be noted that searching for Flows using a Profile will no longer include the updated Flow since it no longer matches or is linked to the Profile.\n"
@@ -1663,10 +2109,26 @@ paths:
           description: No content. The Flow has been updated.
         "400":
           description: Bad request. Invalid Flow JSON.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
+        "401":
+          $ref: '#/components/responses/error_401'
         "403":
           description: Forbidden. You do not have permission to modify this Flow. It may be marked read-only.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
         "404":
           description: The requested Flow ID in the path is invalid.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
+        default:
+          $ref: '#/components/responses/error_default'
     delete:
       summary: Delete Flow
       description: |
@@ -1693,10 +2155,24 @@ paths:
                 $ref: examples/deletion-request-get-200.json
         "204":
           description: No content. The Flow has been deleted and the Flow Segments have been or will be deleted. Objects referenced in other Flows will not be deleted. Objects that are no longer referenced by any Segments will be deleted.
+        "400":
+          $ref: '#/components/responses/error_400'
+        "401":
+          $ref: '#/components/responses/error_401'
         "403":
           description: Forbidden. You do not have permission to modify this Flow. It may be marked read-only.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
         "404":
           description: The requested Flow ID in the path is invalid.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
+        default:
+          $ref: '#/components/responses/error_default'
   /flows/{flowId}/tags:
     parameters:
       - name: flowId
@@ -1714,8 +2190,16 @@ paths:
       responses:
         "200":
           $ref: '#/components/responses/trait_resource_listing_head_200'
+        "400":
+          $ref: '#/components/responses/error_400_head'
+        "401":
+          $ref: '#/components/responses/error_401_head'
+        "403":
+          $ref: '#/components/responses/error_403_head'
         "404":
           description: The requested Flow does not exist.
+        default:
+          $ref: '#/components/responses/error_default_head'
     get:
       summary: List Flow Tags
       description: Returns the Flow tags.
@@ -1731,8 +2215,20 @@ paths:
                 $ref: examples/flow-tags-get-200.json
               schema:
                 $ref: schemas/tags.json
+        "400":
+          $ref: '#/components/responses/error_400'
+        "401":
+          $ref: '#/components/responses/error_401'
+        "403":
+          $ref: '#/components/responses/error_403'
         "404":
           description: The requested Flow does not exist.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
+        default:
+          $ref: '#/components/responses/error_default'
   /flows/{flowId}/tags/{name}:
     parameters:
       - name: name
@@ -1756,8 +2252,16 @@ paths:
       responses:
         "200":
           $ref: '#/components/responses/trait_resource_info_head_200'
+        "400":
+          $ref: '#/components/responses/error_400_head'
+        "401":
+          $ref: '#/components/responses/error_401_head'
+        "403":
+          $ref: '#/components/responses/error_403_head'
         "404":
           description: The requested Flow or tag does not exist.
+        default:
+          $ref: '#/components/responses/error_default_head'
     get:
       summary: Flow Tag Value
       description: Return the tag value associated with the tag name.
@@ -1777,8 +2281,20 @@ paths:
                   - type: array
                     items:
                       type: string
+        "400":
+          $ref: '#/components/responses/error_400'
+        "401":
+          $ref: '#/components/responses/error_401'
+        "403":
+          $ref: '#/components/responses/error_403'
         "404":
           description: The requested Flow or tag does not exist.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
+        default:
+          $ref: '#/components/responses/error_default'
     put:
       summary: Create or Update Flow Tag
       description: Create or update the tag.
@@ -1802,10 +2318,26 @@ paths:
           description: No content. The tag has been created or updated.
         "400":
           description: Bad request. Invalid Flow tag value.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
+        "401":
+          $ref: '#/components/responses/error_401'
         "403":
           description: Forbidden. You do not have permission to modify this Flow. It may be marked read-only.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
         "404":
           description: The requested Flow does not exist.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
+        default:
+          $ref: '#/components/responses/error_default'
     delete:
       summary: Delete Flow Tag
       description: Delete the tag.
@@ -1815,10 +2347,24 @@ paths:
       responses:
         "204":
           description: No content. The Flow tag has been deleted.
+        "400":
+          $ref: '#/components/responses/error_400'
+        "401":
+          $ref: '#/components/responses/error_401'
         "403":
           description: Forbidden. You do not have permission to modify this Flow. It may be marked read-only.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
         "404":
           description: The requested Flow ID in the path is invalid.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
+        default:
+          $ref: '#/components/responses/error_default'
   /flows/{flowId}/description:
     parameters:
       - name: flowId
@@ -1836,8 +2382,16 @@ paths:
       responses:
         "200":
           $ref: '#/components/responses/trait_resource_info_head_200'
+        "400":
+          $ref: '#/components/responses/error_400_head'
+        "401":
+          $ref: '#/components/responses/error_401_head'
+        "403":
+          $ref: '#/components/responses/error_403_head'
         "404":
           $ref: '#/components/responses/trait_resource_info_head_404'
+        default:
+          $ref: '#/components/responses/error_default_head'
     get:
       summary: Flow Description
       description: Returns the Flow description property. This should be a human-readable description that may be showed in detailed views of Flows. The description should be longer and more detailed than `label`.
@@ -1853,8 +2407,20 @@ paths:
                 "video capture"
               schema:
                 type: string
+        "400":
+          $ref: '#/components/responses/error_400'
+        "401":
+          $ref: '#/components/responses/error_401'
+        "403":
+          $ref: '#/components/responses/error_403'
         "404":
           description: The requested Flow does not exist.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
+        default:
+          $ref: '#/components/responses/error_default'
     put:
       summary: Create or Update Flow Description
       description: Create or update the description property. This should be a human-readable description that may be showed in detailed views of Flows. The description should be longer and more detailed than `label`.
@@ -1874,10 +2440,26 @@ paths:
           description: No content. The description has been created or updated.
         "400":
           description: Bad request. Invalid Flow description.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
+        "401":
+          $ref: '#/components/responses/error_401'
         "403":
           description: Forbidden. You do not have permission to modify this Flow. It may be marked read-only.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
         "404":
           description: The requested Flow does not exist.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
+        default:
+          $ref: '#/components/responses/error_default'
     delete:
       summary: Delete Flow Description
       description: Delete the description property.
@@ -1887,10 +2469,24 @@ paths:
       responses:
         "204":
           description: No content. The Flow description property has been deleted.
+        "400":
+          $ref: '#/components/responses/error_400'
+        "401":
+          $ref: '#/components/responses/error_401'
         "403":
           description: Forbidden. You do not have permission to modify this Flow. It may be marked read-only.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
         "404":
           description: The requested Flow ID in the path is invalid.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
+        default:
+          $ref: '#/components/responses/error_default'
   /flows/{flowId}/label:
     parameters:
       - name: flowId
@@ -1908,8 +2504,16 @@ paths:
       responses:
         "200":
           $ref: '#/components/responses/trait_resource_info_head_200'
+        "400":
+          $ref: '#/components/responses/error_400_head'
+        "401":
+          $ref: '#/components/responses/error_401_head'
+        "403":
+          $ref: '#/components/responses/error_403_head'
         "404":
           description: The requested Flow does not exist.
+        default:
+          $ref: '#/components/responses/error_default_head'
     get:
       summary: Flow Label
       description: Returns the Flow label property. This should be a very short, human-readable label that may be displayed in listings of Flows.
@@ -1925,8 +2529,20 @@ paths:
                 "Big Buck Bunny"
               schema:
                 type: string
+        "400":
+          $ref: '#/components/responses/error_400'
+        "401":
+          $ref: '#/components/responses/error_401'
+        "403":
+          $ref: '#/components/responses/error_403'
         "404":
           description: The requested Flow does not exist.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
+        default:
+          $ref: '#/components/responses/error_default'
     put:
       summary: Create or Update Flow Label
       description: Create or update the label property. This should be a very short, human-readable label that may be displayed in listings of Flows.
@@ -1946,10 +2562,26 @@ paths:
           description: No content. The label has been created or updated.
         "400":
           description: Bad request. Invalid Flow label.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
+        "401":
+          $ref: '#/components/responses/error_401'
         "403":
           description: Forbidden. You do not have permission to modify this Flow. It may be marked read-only.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
         "404":
           description: The requested Flow does not exist.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
+        default:
+          $ref: '#/components/responses/error_default'
     delete:
       summary: Delete Flow Label
       description: Delete the label property.
@@ -1959,10 +2591,24 @@ paths:
       responses:
         "204":
           description: No content. The Flow label property has been deleted.
+        "400":
+          $ref: '#/components/responses/error_400'
+        "401":
+          $ref: '#/components/responses/error_401'
         "403":
           description: Forbidden. You do not have permission to modify this Flow. It may be marked read-only.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
         "404":
           description: The requested Flow ID in the path is invalid.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
+        default:
+          $ref: '#/components/responses/error_default'
   /flows/{flowId}/read_only:
     parameters:
       - name: flowId
@@ -1980,8 +2626,16 @@ paths:
       responses:
         "200":
           $ref: '#/components/responses/trait_resource_info_head_200'
+        "400":
+          $ref: '#/components/responses/error_400_head'
+        "401":
+          $ref: '#/components/responses/error_401_head'
+        "403":
+          $ref: '#/components/responses/error_403_head'
         "404":
           $ref: '#/components/responses/trait_resource_info_head_404'
+        default:
+          $ref: '#/components/responses/error_default_head'
     get:
       summary: Flow Read-Only
       description: Returns the Flow read_only property. If set to 'true', service implementations SHOULD reject client requests to update Flow metadata (other than the read_only property), and Flow Segments. Service implementations should also reject requests to the [`/flows/{flowId}/storage`](#/operations/POST_flows-flowId-storage) endpoint for the Flow, and requests to delete the Flow.
@@ -1996,8 +2650,20 @@ paths:
               example: true
               schema:
                 type: boolean
+        "400":
+          $ref: '#/components/responses/error_400'
+        "401":
+          $ref: '#/components/responses/error_401'
+        "403":
+          $ref: '#/components/responses/error_403'
         "404":
           description: The requested Flow does not exist.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
+        default:
+          $ref: '#/components/responses/error_default'
     put:
       summary: Set Flow Read-Only
       description: Set the read-only property. If set to 'true', service implementations SHOULD reject client requests to update Flow metadata (other than the read_only property), and Flow Segments. Service implementations should also reject requests to the [`/flows/{flowId}/storage`](#/operations/POST_flows-flowId-storage) endpoint for the Flow, and requests to delete the Flow.
@@ -2016,10 +2682,26 @@ paths:
           description: No content. The read_only property has been set to the given value.
         "400":
           description: Bad request. Invalid Flow read_only value. Value must be boolean.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
+        "401":
+          $ref: '#/components/responses/error_401'
         "403":
           description: Forbidden. You do not have permission to modify this Flow.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
         "404":
           description: The requested Flow does not exist.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
+        default:
+          $ref: '#/components/responses/error_default'
   /flows/{flowId}/flow_collection:
     parameters:
       - name: flowId
@@ -2037,8 +2719,16 @@ paths:
       responses:
         "200":
           $ref: '#/components/responses/trait_resource_info_head_200'
+        "400":
+          $ref: '#/components/responses/error_400_head'
+        "401":
+          $ref: '#/components/responses/error_401_head'
+        "403":
+          $ref: '#/components/responses/error_403_head'
         "404":
           $ref: '#/components/responses/trait_resource_info_head_404'
+        default:
+          $ref: '#/components/responses/error_default_head'
     get:
       summary: Flow Collection
       description: Returns the Flow collection property. An ordered list of Flows that are collected together by this Flow.
@@ -2054,8 +2744,20 @@ paths:
                 $ref: examples/flow-collection-get-200.json
               schema:
                 $ref: schemas/flow-collection.json
+        "400":
+          $ref: '#/components/responses/error_400'
+        "401":
+          $ref: '#/components/responses/error_401'
+        "403":
+          $ref: '#/components/responses/error_403'
         "404":
           description: The requested Flow does not exist.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
+        default:
+          $ref: '#/components/responses/error_default'
     put:
       summary: Create or Update Flow Collection
       description: |
@@ -2080,10 +2782,26 @@ paths:
           description: No content. The Flow collection has been created or updated.
         "400":
           description: Bad request. Invalid Flow collection.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
+        "401":
+          $ref: '#/components/responses/error_401'
         "403":
           description: Forbidden. You do not have permission to modify this Flow. It may be marked read-only.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
         "404":
           description: The requested Flow does not exist.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
+        default:
+          $ref: '#/components/responses/error_default'
     delete:
       summary: Delete Flow Collection
       description: Delete the Flow collection property.
@@ -2093,10 +2811,24 @@ paths:
       responses:
         "204":
           description: No content. The Flow collection property has been deleted.
+        "400":
+          $ref: '#/components/responses/error_400'
+        "401":
+          $ref: '#/components/responses/error_401'
         "403":
           description: Forbidden. You do not have permission to modify this Flow. It may be marked read-only.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
         "404":
           description: The requested Flow ID in the path is invalid.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
+        default:
+          $ref: '#/components/responses/error_default'
   /flows/{flowId}/max_bit_rate:
     parameters:
       - name: flowId
@@ -2114,8 +2846,16 @@ paths:
       responses:
         "200":
           $ref: '#/components/responses/trait_resource_info_head_200'
+        "400":
+          $ref: '#/components/responses/error_400_head'
+        "401":
+          $ref: '#/components/responses/error_401_head'
+        "403":
+          $ref: '#/components/responses/error_403_head'
         "404":
           $ref: '#/components/responses/trait_resource_info_head_404'
+        default:
+          $ref: '#/components/responses/error_default_head'
     get:
       summary: Flow Maximum Bit Rate
       description: |
@@ -2135,8 +2875,20 @@ paths:
               schema:
                 type: integer
                 minimum: 0
+        "400":
+          $ref: '#/components/responses/error_400'
+        "401":
+          $ref: '#/components/responses/error_401'
+        "403":
+          $ref: '#/components/responses/error_403'
         "404":
           description: The requested Flow does not exist.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
+        default:
+          $ref: '#/components/responses/error_default'
     put:
       summary: Create or Update Flow Maximum Bit Rate
       description: |
@@ -2160,10 +2912,26 @@ paths:
           description: No content. The max bit rate has been created or updated.
         "400":
           description: Bad request. Invalid Flow max bit rate.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
+        "401":
+          $ref: '#/components/responses/error_401'
         "403":
           description: Forbidden. You do not have permission to modify this Flow. It may be marked read-only.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
         "404":
           description: The requested Flow does not exist.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
+        default:
+          $ref: '#/components/responses/error_default'
     delete:
       summary: Delete Flow Maximum Bit Rate
       description: Delete the Flow max bit rate property.
@@ -2173,10 +2941,24 @@ paths:
       responses:
         "204":
           description: No content. The Flow max bit rate property has been deleted.
+        "400":
+          $ref: '#/components/responses/error_400'
+        "401":
+          $ref: '#/components/responses/error_401'
         "403":
           description: Forbidden. You do not have permission to modify this Flow. It may be marked read-only.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
         "404":
           description: The requested Flow ID in the path is invalid.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
+        default:
+          $ref: '#/components/responses/error_default'
   /flows/{flowId}/avg_bit_rate:
     parameters:
       - name: flowId
@@ -2194,8 +2976,16 @@ paths:
       responses:
         "200":
           $ref: '#/components/responses/trait_resource_info_head_200'
+        "400":
+          $ref: '#/components/responses/error_400_head'
+        "401":
+          $ref: '#/components/responses/error_401_head'
+        "403":
+          $ref: '#/components/responses/error_403_head'
         "404":
           $ref: '#/components/responses/trait_resource_info_head_404'
+        default:
+          $ref: '#/components/responses/error_default_head'
     get:
       summary: Flow Average Bit Rate
       description: |
@@ -2215,8 +3005,20 @@ paths:
               schema:
                 type: integer
                 minimum: 0
+        "400":
+          $ref: '#/components/responses/error_400'
+        "401":
+          $ref: '#/components/responses/error_401'
+        "403":
+          $ref: '#/components/responses/error_403'
         "404":
           description: The requested Flow does not exist.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
+        default:
+          $ref: '#/components/responses/error_default'
     put:
       summary: Create or Update Flow Average Bit Rate
       description: |
@@ -2245,10 +3047,26 @@ paths:
           description: No content. The average bit rate has been created or updated.
         "400":
           description: Bad request. Invalid Flow avg bit rate.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
+        "401":
+          $ref: '#/components/responses/error_401'
         "403":
           description: Forbidden. You do not have permission to modify this Flow. It may be marked read-only.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
         "404":
           description: The requested Flow does not exist.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
+        default:
+          $ref: '#/components/responses/error_default'
     delete:
       summary: Delete Flow Average Bit Rate
       description: Delete the Flow average bit rate property.
@@ -2258,10 +3076,24 @@ paths:
       responses:
         "204":
           description: No content. The Flow average bit rate property has been deleted.
+        "400":
+          $ref: '#/components/responses/error_400'
+        "401":
+          $ref: '#/components/responses/error_401'
         "403":
           description: Forbidden. You do not have permission to modify this Flow. It may be marked read-only.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
         "404":
           description: The requested Flow ID in the path is invalid.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
+        default:
+          $ref: '#/components/responses/error_default'
   /flows/{flowId}/status:
     parameters:
       - name: flowId
@@ -2279,8 +3111,16 @@ paths:
       responses:
         "200":
           $ref: '#/components/responses/trait_resource_info_head_200'
+        "400":
+          $ref: '#/components/responses/error_400_head'
+        "401":
+          $ref: '#/components/responses/error_401_head'
+        "403":
+          $ref: '#/components/responses/error_403_head'
         "404":
           description: The requested Flow does not exist.
+        default:
+          $ref: '#/components/responses/error_default_head'
     get:
       summary: Flow Status
       description: Returns the Flow status property.
@@ -2295,8 +3135,20 @@ paths:
               example: "closed_complete"
               schema:
                 $ref: schemas/flow-status.json
+        "400":
+          $ref: '#/components/responses/error_400'
+        "401":
+          $ref: '#/components/responses/error_401'
+        "403":
+          $ref: '#/components/responses/error_403'
         "404":
           description: The requested Flow does not exist.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
+        default:
+          $ref: '#/components/responses/error_default'
     put:
       summary: Create or Update Flow Status
       description: Create or update the status property.
@@ -2315,10 +3167,26 @@ paths:
           description: No content. The status has been created or updated.
         "400":
           description: Bad request. Invalid Flow status.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
+        "401":
+          $ref: '#/components/responses/error_401'
         "403":
           description: Forbidden. You do not have permission to modify this Flow. It may be marked read-only.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
         "404":
           description: The requested Flow does not exist.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
+        default:
+          $ref: '#/components/responses/error_default'
     delete:
       summary: Delete Flow Status
       description: Delete the status property.
@@ -2328,10 +3196,24 @@ paths:
       responses:
         "204":
           description: No content. The Flow status property has been deleted.
+        "400":
+          $ref: '#/components/responses/error_400'
+        "401":
+          $ref: '#/components/responses/error_401'
         "403":
           description: Forbidden. You do not have permission to modify this Flow. It may be marked read-only.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
         "404":
           description: The requested Flow ID in the path is invalid.  
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
+        default:
+          $ref: '#/components/responses/error_default'
   /flows/{flowId}/segments:
     parameters:
       - name: flowId
@@ -2457,8 +3339,14 @@ paths:
                 type: string
         "400":
           description: Bad request. Invalid query options.
+        "401":
+          $ref: '#/components/responses/error_401_head'
+        "403":
+          $ref: '#/components/responses/error_403_head'
         "404":
           description: The Flow ID in the path is invalid.
+        default:
+          $ref: '#/components/responses/error_default_head'
     get:
       summary: List Flow Segments
       description: |
@@ -2627,8 +3515,22 @@ paths:
                   externalValue: examples/flow-segments-get-200-init.json
         "400":
           description: Bad request. Invalid query options.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
+        "401":
+          $ref: '#/components/responses/error_401'
+        "403":
+          $ref: '#/components/responses/error_403'
         "404":
           description: The Flow ID in the path is invalid.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
+        default:
+          $ref: '#/components/responses/error_default'
     post:
       summary: Create Flow Segments
       description: |
@@ -2697,10 +3599,26 @@ paths:
           description: created. The flow Segment or list of Segments has been created.
         "400":
           description: Bad request. Invalid Flow Segment JSON or the Flow 'container' is not set.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
+        "401":
+          $ref: '#/components/responses/error_401'
         "403":
           description: Forbidden. You do not have permission to modify this Flow. It may be marked read-only.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
         "404":
           description: The Flow does not exist.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
+        default:
+          $ref: '#/components/responses/error_default'
     delete:
       summary: Delete Flow Segment
       description: |
@@ -2740,10 +3658,26 @@ paths:
           description: No content. The Flow Segments have been or will be deleted. Objects referenced in other Segments will not be deleted. Objects that are no longer referenced by any Segments will be deleted.
         "400":
           description: Bad request. Invalid query options.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
+        "401":
+          $ref: '#/components/responses/error_401'
         "403":
           description: Forbidden. You do not have permission to modify this Flow. It may be marked read-only.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
         "404":
           description: The requested Flow ID in the path is invalid.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
+        default:
+          $ref: '#/components/responses/error_default'
   /flows/{flowId}/storage:
     parameters:
       - name: flowId
@@ -2812,10 +3746,26 @@ paths:
                   externalValue: examples/flow-storage-post-201-wav.json
         "400":
           description: Bad request. Invalid Flow storage request JSON or the Flow 'container' is not set. If object_ids supplied, some or all already exist.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
+        "401":
+          $ref: '#/components/responses/error_401'
         "403":
           description: Forbidden. You do not have permission to modify this Flow. It may be marked read-only.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
         "404":
           description: The requested Flow does not exist.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
+        default:
+          $ref: '#/components/responses/error_default'
   /objects/{objectId}:
     head:
       summary: Object Information
@@ -2920,8 +3870,14 @@ paths:
                 type: string
         "400":
           $ref: '#/components/responses/trait_resource_info_head_400'
+        "401":
+          $ref: '#/components/responses/error_401_head'
+        "403":
+          $ref: '#/components/responses/error_403_head'
         "404":
           description: The requested Object does not exist. 404 MUST be returned if the ID has been assigned via the [`/flows/{flowId}/storage`](#/operations/POST_flows-flowId-storage), but not yet registered against a Flow Segment.
+        default:
+          $ref: '#/components/responses/error_default_head'
     get:
       summary: Object Information
       description: |
@@ -3038,8 +3994,22 @@ paths:
                 $ref: "schemas/object.json"
         "400":
           description: Bad request. Invalid query options.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
+        "401":
+          $ref: '#/components/responses/error_401'
+        "403":
+          $ref: '#/components/responses/error_403'
         "404":
           description: The requested Object does not exist. 404 MUST be returned if the ID has been assigned via the [`/flows/{flowId}/storage`](#/operations/POST_flows-flowId-storage), but not yet registered against a Flow Segment.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
+        default:
+          $ref: '#/components/responses/error_default'
   /objects/{objectId}/instances:
     post:
       summary: Register an Object instance
@@ -3088,10 +4058,26 @@ paths:
           description: Object instance successfully registered.
         "400":
           description: Bad request. Invalid request JSON.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
+        "401":
+          $ref: '#/components/responses/error_401'
         "403":
           description: Forbidden. You do not have permission to modify this Object.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
         "404":
           description: The Object does not exist. 404 MUST be returned if the ID has been assigned via the [`/flows/{flowId}/storage`](#/operations/POST_flows-flowId-storage), but not yet registered against a Flow Segment.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
+        default:
+          $ref: '#/components/responses/error_default'
     delete:
       summary: Delete an Object instance
       description: |
@@ -3130,10 +4116,26 @@ paths:
           description: No content. The Object instance has been deleted.
         "400":
           description: Bad request. Invalid query options.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
+        "401":
+          $ref: '#/components/responses/error_401'
         "403":
           description: Forbidden. You do not have permission to modify this Object.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
         "404":
           description: The requested Object ID in the path is invalid. 404 MUST be returned if the ID has been assigned via the [`/flows/{flowId}/storage`](#/operations/POST_flows-flowId-storage), but not yet registered against a Flow Segment.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
+        default:
+          $ref: '#/components/responses/error_default'
   /flow-delete-requests:
     head:
       summary: List Flow Delete Requests
@@ -3188,6 +4190,14 @@ paths:
               schema:
                 type: string
           $ref: '#/components/responses/trait_resource_listing_head_200'
+        "400":
+          $ref: '#/components/responses/error_400_head'
+        "401":
+          $ref: '#/components/responses/error_401_head'
+        "403":
+          $ref: '#/components/responses/error_403_head'
+        default:
+          $ref: '#/components/responses/error_default_head'
     get:
       summary: List Flow Delete Requests
       description: |
@@ -3252,6 +4262,14 @@ paths:
                   $ref: schemas/deletion-request.json
               example:
                 $ref: examples/deletion-requests-get-200.json
+        "400":
+          $ref: '#/components/responses/error_400'
+        "401":
+          $ref: '#/components/responses/error_401'
+        "403":
+          $ref: '#/components/responses/error_403'
+        default:
+          $ref: '#/components/responses/error_default'
   /flow-delete-requests/{request-id}:
     parameters:
       - name: request-id
@@ -3268,8 +4286,16 @@ paths:
       responses:
         "200":
           $ref: '#/components/responses/trait_resource_info_head_200'
+        "400":
+          $ref: '#/components/responses/error_400_head'
+        "401":
+          $ref: '#/components/responses/error_401_head'
+        "403":
+          $ref: '#/components/responses/error_403_head'
         "404":
           $ref: '#/components/responses/trait_resource_info_head_404'
+        default:
+          $ref: '#/components/responses/error_default_head'
     get:
       summary: Flow Delete Request Details
       description: |
@@ -3289,8 +4315,20 @@ paths:
                 $ref: schemas/deletion-request.json
               example:
                 $ref: examples/deletion-request-get-200.json
+        "400":
+          $ref: '#/components/responses/error_400'
+        "401":
+          $ref: '#/components/responses/error_401'
+        "403":
+          $ref: '#/components/responses/error_403'
         "404":
           description: The requested Flow delete request does not exist.
+          content:
+            application/json:
+              schema:
+                $ref: "schemas/error.json"
+        default:
+          $ref: '#/components/responses/error_default'
 webhooks:
   flows/created:
     post:
@@ -3571,6 +4609,38 @@ components:
       description: Bad request. Query parameters are invalid.
     trait_resource_info_head_404:
       description: Resource was not found.
+    error_400:
+      description: Bad request. The request was invalid.
+      content:
+        application/json:
+          schema:
+            $ref: "schemas/error.json"
+    error_400_head:
+      description: Bad request. The request was invalid.
+    error_401:
+      description: Unauthorized. The request did not include valid authentication credentials.
+      content:
+        application/json:
+          schema:
+            $ref: "schemas/error.json"
+    error_401_head:
+      description: Unauthorized. The request did not include valid authentication credentials.
+    error_403:
+      description: Forbidden. You do not have permission to access or modify this resource.
+      content:
+        application/json:
+          schema:
+            $ref: "schemas/error.json"
+    error_403_head:
+      description: Forbidden. You do not have permission to access this resource.
+    error_default:
+      description: Error. Any other error response, including server errors (5xx). Implementations SHOULD provide a body conforming to the error schema.
+      content:
+        application/json:
+          schema:
+            $ref: "schemas/error.json"
+    error_default_head:
+      description: Error. Any other error response, including server errors (5xx).
   parameters:
     trait_paged_limit:
       name: limit
